@@ -29,10 +29,10 @@ import ContainersPreview
 import BasicContainers
 #endif
 
-#if compiler(>=6.2)
+#if compiler(>=6.4) && UnstableContainersPreview
 
 /// Check if `left` and `right` contain equal elements in the same order.
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 internal func expectFixedArrayContents<
   let capacity: Int,
   Element: Equatable,
@@ -52,7 +52,7 @@ internal func expectFixedArrayContents<
 }
 
 /// Check if `left` and `right` contain equal elements in the same order.
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 internal func expectFixedArrayContents<
   let capacity: Int,
   E1: ~Copyable,
@@ -75,7 +75,7 @@ internal func expectFixedArrayContents<
     message(), trapping: trapping, file: file, line: line)
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 class FixedArrayTests: CollectionTestCase {
   func test_memory_layout() {
     let word = MemoryLayout<Int>.size

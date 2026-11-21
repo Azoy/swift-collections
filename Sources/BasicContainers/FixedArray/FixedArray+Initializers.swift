@@ -100,7 +100,7 @@ extension FixedArray where Element: Copyable {
   ///   - span: The span whose contents to copy into the new array.
   ///      The span must not contain more than `capacity` elements.
   @available(SwiftStdlib 6.4, *)
-  @export(imeplementation)
+  @export(implementation)
   public init(
     copying span: Span<Element>
   ) {

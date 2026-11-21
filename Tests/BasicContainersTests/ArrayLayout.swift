@@ -91,17 +91,6 @@ extension UniqueArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
-extension FixedArray where Element: ~Copyable {
-  init(layout: ArrayLayout, using generator: (Int) -> Element) {
-    self.init { span in
-      for i in 0 ..< layout.count {
-        span.append(generator(i))
-      }
-    }
-  }
-}
-
 extension LifetimeTracker {
   func rigidArray<Element>(
     layout: ArrayLayout,
@@ -151,4 +140,19 @@ extension LifetimeTracker {
     contents.edit(body)
   }
 }
+#endif
+
+#if compiler(>=6.4) && UnstableContainersPreview
+
+@available(SwiftStdlib 6.4, *)
+extension FixedArray where Element: ~Copyable {
+  init(layout: ArrayLayout, using generator: (Int) -> Element) {
+    self.init { span in
+      for i in 0 ..< layout.count {
+        span.append(generator(i))
+      }
+    }
+  }
+}
+
 #endif

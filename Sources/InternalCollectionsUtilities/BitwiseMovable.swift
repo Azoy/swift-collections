@@ -11,13 +11,43 @@
 //
 //===----------------------------------------------------------------------===//
 
-#if !COLLECTIONS_SINGLE_MODULE
-import InternalCollectionsUtilities
-#endif
-
 #if compiler(>=6.4) && UnstableContainersPreview
 
 @_marker
-public protocol BitwiseMovable: ~Escapable {}
+public protocol BitwiseMovable: ~Copyable & ~Escapable {}
+
+extension Bool: BitwiseMovable {}
+
+extension Int8: BitwiseMovable {}
+extension Int16: BitwiseMovable {}
+extension Int32: BitwiseMovable {}
+extension Int64: BitwiseMovable {}
+extension Int: BitwiseMovable {}
+
+extension UInt8: BitwiseMovable {}
+extension UInt16: BitwiseMovable {}
+extension UInt32: BitwiseMovable {}
+extension UInt64: BitwiseMovable {}
+extension UInt: BitwiseMovable {}
+
+@available(SwiftStdlib 6.0, *)
+extension Int128: BitwiseMovable {}
+
+@available(SwiftStdlib 6.0, *)
+extension UInt128: BitwiseMovable {}
+
+extension UnsafePointer: BitwiseMovable {}
+extension UnsafeMutablePointer: BitwiseMovable {}
+extension UnsafeRawPointer: BitwiseMovable {}
+extension UnsafeMutableRawPointer: BitwiseMovable {}
+extension UnsafeBufferPointer: BitwiseMovable {}
+extension UnsafeMutableBufferPointer: BitwiseMovable {}
+extension UnsafeRawBufferPointer: BitwiseMovable {}
+extension UnsafeMutableRawBufferPointer: BitwiseMovable {}
+
+extension Array: BitwiseMovable {}
+extension Dictionary: BitwiseMovable {}
+extension Set: BitwiseMovable {}
+extension String: BitwiseMovable {}
 
 #endif

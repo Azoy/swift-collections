@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -15,17 +15,22 @@
 import InternalCollectionsUtilities
 #endif
 
-@available(SwiftStdlib 6.2, *)
+#if compiler(>=6.4) && UnstableContainersPreview
+
+@available(SwiftStdlib 6.4, *)
 @frozen
-public enum SmallArray<let capacity: Int, Element: ~Copyable>: ~Copyable {
+public enum SmallArray<
+  let capacity: Int,
+  Element: ~Copyable & BitwiseMovable
+>: ~Copyable {
   case small(FixedArray<capacity, Element>)
   case large(UniqueArray<Element>)
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray: Sendable where Element: Sendable {}
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   @export(implementation)
   internal func _borrow<R: ~Copyable, E: Error>(
@@ -69,7 +74,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   @export(implementation)
   internal var _items: UnsafeMutableBufferPointer<Element> {
@@ -96,7 +101,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   /// The maximum number of elements this rigid array can hold.
   ///
@@ -140,7 +145,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   /// A span over the elements of this array, providing direct read-only access.
   ///
@@ -185,7 +190,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   /// Arbitrarily edit the storage underlying this array by invoking a
   /// user-supplied closure with a mutable `OutputSpan` view over it.
@@ -205,7 +210,7 @@ extension SmallArray where Element: ~Copyable {
   /// - Returns: This method returns the result of its function argument.
   /// - Complexity: Adds O(1) overhead to the complexity of the function
   ///    argument.
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func edit<E: Error, R: ~Copyable>(
     _ body: (inout OutputSpan<Element>) throws(E) -> R
@@ -232,3 +237,5 @@ extension SmallArray where Element: ~Copyable {
     }
   }
 }
+
+#endif

@@ -21,9 +21,9 @@ import ContainersPreview
 import BasicContainers
 #endif
 
-#if compiler(>=6.2)
+#if compiler(>=6.4) && UnstableContainersPreview
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 private func expectSmallVariant<let capacity: Int, Element: ~Copyable>(
   _ sa: borrowing SmallArray<capacity, Element>,
   _ message: @autoclosure () -> String = "",
@@ -46,7 +46,7 @@ private func expectSmallVariant<let capacity: Int, Element: ~Copyable>(
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 private func expectLargeVariant<let capacity: Int, Element: ~Copyable>(
   _ sa: borrowing SmallArray<capacity, Element>,
   _ message: @autoclosure () -> String = "",
@@ -69,7 +69,7 @@ private func expectLargeVariant<let capacity: Int, Element: ~Copyable>(
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 class SmallArrayTests: CollectionTestCase {
   func test_memory_layout() {
     let word = MemoryLayout<Int>.size

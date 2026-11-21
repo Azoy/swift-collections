@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -15,9 +15,9 @@
 import InternalCollectionsUtilities
 #endif
 
-#if compiler(>=6.2)
+#if compiler(>=6.4) && UnstableContainersPreview
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   /// A Boolean value indicating whether this array contains no elements.
   ///
@@ -42,7 +42,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   /// A type that represents a position in the array: an integer offset from the
   /// start.
@@ -105,7 +105,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   @export(implementation)
   @_transparent
@@ -158,7 +158,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   /// Exchanges the values at the specified indices of the array.
   ///
@@ -177,7 +177,7 @@ extension SmallArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
   /// Returns the position immediately after the given index.
   ///
