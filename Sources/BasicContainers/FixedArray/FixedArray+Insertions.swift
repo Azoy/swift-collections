@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -16,9 +16,9 @@ import InternalCollectionsUtilities
 import SpanPreview
 #endif
 
-#if compiler(>=6.2)
+#if compiler(>=6.4) && UnstableContainersPreview
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Inserts a new element into the array at the specified position.
   ///
@@ -37,6 +37,7 @@ extension FixedArray where Element: ~Copyable {
   ///   `index` must be a valid index in the array.
   ///
   /// - Complexity: O(`self.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert(_ item: consuming Element, at index: Int) {
     _checkValidIndex(index)
@@ -52,7 +53,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Inserts a given number of new items into this array at the specified
   /// position, using a callback to directly initialize array storage by
@@ -94,6 +95,7 @@ extension FixedArray where Element: ~Copyable {
   ///
   /// - Complexity: O(`self.count` + `newItemCount`) in addition to the complexity
   ///    of the callback invocations.
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert<E: Error>(
     addingCount newItemCount: Int,
@@ -118,7 +120,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Moves the elements of a fully initialized buffer into this array,
   /// starting at the specified position, and leaving the buffer
@@ -137,6 +139,7 @@ extension FixedArray where Element: ~Copyable {
   ///       `index` must be a valid index in the array.
   ///
   /// - Complexity: O(`self.count` + `items.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert(
     moving items: UnsafeMutableBufferPointer<Element>,
@@ -163,6 +166,7 @@ extension FixedArray where Element: ~Copyable {
   ///       `index` must be a valid index in the array.
   ///
   /// - Complexity: O(`self.count` + `items.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert(
     moving items: inout OutputSpan<Element>,
@@ -177,7 +181,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: Copyable {
   /// Copies the elements of a fully initialized buffer pointer into this
   /// array at the specified position.
@@ -199,6 +203,7 @@ extension FixedArray where Element: Copyable {
   ///       a valid index of the array.
   ///
   /// - Complexity: O(`count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert(
     copying newElements: UnsafeBufferPointer<Element>,
@@ -230,6 +235,7 @@ extension FixedArray where Element: Copyable {
   ///       a valid index of the array.
   ///
   /// - Complexity: O(`count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert(
     copying newElements: UnsafeMutableBufferPointer<Element>,
@@ -256,6 +262,7 @@ extension FixedArray where Element: Copyable {
   ///        a valid index of the array.
   ///
   /// - Complexity: O(`count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert(
     copying newElements: Span<Element>,
@@ -267,6 +274,7 @@ extension FixedArray where Element: Copyable {
     }
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   package mutating func _insertCollection(
     addingCount newCount: Int,
@@ -311,6 +319,7 @@ extension FixedArray where Element: Copyable {
   ///        a valid index of the array.
   ///
   /// - Complexity: O(`count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func insert(
     copying items: some Collection<Element>,

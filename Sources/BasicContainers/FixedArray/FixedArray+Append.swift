@@ -15,9 +15,11 @@
 import InternalCollectionsUtilities
 #endif
 
-@available(SwiftStdlib 6.2, *)
+#if compiler(>=6.4) && UnstableContainersPreview
+
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @unsafe
   internal mutating func _appendUnchecked(_ newItem: consuming Element) {
@@ -33,7 +35,7 @@ extension FixedArray where Element: ~Copyable {
   /// - Parameter item: The element to append to the collection.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func append(_ newItem: consuming Element) {
     precondition(!isFull, "InlinedArray capacity overflow")
@@ -50,7 +52,7 @@ extension FixedArray where Element: ~Copyable {
   /// - Returns: `item` if the array is full; otherwise nil.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func pushLast(_ item: consuming Element) -> Element? {
     if isFull { return item }
@@ -59,7 +61,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Append a given number of items to the end of this array by populating
   /// an output span.
@@ -97,9 +99,9 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @unsafe
   internal mutating func _appendUnchecked(
@@ -122,7 +124,7 @@ extension FixedArray where Element: ~Copyable {
   ///        the array.
   ///
   /// - Complexity: O(`items.count`)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func append(
     moving items: UnsafeMutableBufferPointer<Element>
@@ -141,7 +143,7 @@ extension FixedArray where Element: ~Copyable {
   ///    - items: An output span whose contents need to be appended to this array.
   ///
   /// - Complexity: O(`items.count`)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func append(
     moving items: inout OutputSpan<Element>
@@ -156,9 +158,9 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: Copyable {
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @unsafe
   internal mutating func _appendUnchecked(
@@ -180,7 +182,7 @@ extension FixedArray where Element: Copyable {
   ///       the array.
   ///
   /// - Complexity: O(`newElements.count`)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func append(
     copying newElements: UnsafeBufferPointer<Element>
@@ -201,7 +203,7 @@ extension FixedArray where Element: Copyable {
   ///        the array.
   ///
   /// - Complexity: O(`items.count`)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func append(
     copying items: UnsafeMutableBufferPointer<Element>
@@ -218,7 +220,7 @@ extension FixedArray where Element: Copyable {
   ///    - items: A span whose contents to copy into the array.
   ///
   /// - Complexity: O(`items.count`)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func append(copying items: Span<Element>) {
     precondition(items.count <= freeCapacity, "FixedArray capacity overflow")
@@ -246,7 +248,7 @@ extension FixedArray where Element: Copyable {
   ///    - newElements: The new elements to copy into the array.
   ///
   /// - Complexity: O(*m*), where *m* is the length of `newElements`.
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func append(copying newElements: some Sequence<Element>) {
     let done: Void? = newElements.withContiguousStorageIfAvailable { buffer in
@@ -259,3 +261,5 @@ extension FixedArray where Element: Copyable {
     precondition(it.next() == nil, "FixedArray capacity overflow")
   }
 }
+
+#endif

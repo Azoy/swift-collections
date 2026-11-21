@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -15,7 +15,9 @@
 import InternalCollectionsUtilities
 #endif
 
-@available(SwiftStdlib 6.2, *)
+#if compiler(>=6.4) && UnstableContainersPreview
+
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Creates a new array with the specified capacity, directly initializing
   /// its storage using an output span.
@@ -26,7 +28,7 @@ extension FixedArray where Element: ~Copyable {
   ///       is allowed to add fewer than `capacity` items. The array is
   ///       initialized with however many items the callback adds to the
   ///       output span before it returns (or before it throws an error).
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public init<E: Error>(
     initializingWith body: (inout OutputSpan<Element>) throws(E) -> Void
@@ -36,7 +38,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: Copyable {
   /// Creates a new array containing the specified number of a single,
   /// repeated value.
@@ -48,7 +50,7 @@ extension FixedArray where Element: Copyable {
   ///     or equal to `capacity`.
   ///
   /// - Complexity: O(`count`)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public init(repeating repeatedValue: Element, count: Int = capacity) {
     self.init()
@@ -58,7 +60,7 @@ extension FixedArray where Element: Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: Copyable {
   /// Creates a new array with the specified capacity, holding a copy
   /// of the contents of a given sequence.
@@ -66,7 +68,7 @@ extension FixedArray where Element: Copyable {
   /// - Parameters:
   ///   - contents: The sequence whose contents to copy into the new array.
   ///      The sequence must not contain more than `capacity` elements.
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public init(
     capacity: Int,
@@ -82,7 +84,7 @@ extension FixedArray where Element: Copyable {
   /// - Parameters:
   ///   - contents: The collection whose contents to copy into the new array.
   ///      The collection must not contain more than `capacity` elements.
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public init(
     copying contents: some Collection<Element>
@@ -97,8 +99,8 @@ extension FixedArray where Element: Copyable {
   /// - Parameters:
   ///   - span: The span whose contents to copy into the new array.
   ///      The span must not contain more than `capacity` elements.
-  @available(SwiftStdlib 6.2, *)
-  @_alwaysEmitIntoClient
+  @available(SwiftStdlib 6.4, *)
+  @export(imeplementation)
   public init(
     copying span: Span<Element>
   ) {
@@ -106,3 +108,5 @@ extension FixedArray where Element: Copyable {
     self.append(copying: span)
   }
 }
+
+#endif

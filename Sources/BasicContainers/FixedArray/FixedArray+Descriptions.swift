@@ -11,7 +11,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-#if compiler(>=6.2)
+#if compiler(>=6.4) && UnstableContainersPreview
 
 // FIXME: Add this when/if SE-0499 gets implemented.
 //#if compiler(>=6.x)
@@ -20,8 +20,9 @@
 //}
 //#endif
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
+  @available(SwiftStdlib 6.4, *)
   public var description: String {
     /// FIXME: Print the item descriptions when available.
     "<\(count) items>"
@@ -35,8 +36,9 @@ extension FixedArray where Element: ~Copyable {
 //}
 //#endif
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
+  @available(SwiftStdlib 6.4, *)
   public var debugDescription: String {
     /// FIXME: Print the item descriptions when available.
     "<\(count) items>"

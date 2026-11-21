@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -15,13 +15,14 @@
 import InternalCollectionsUtilities
 #endif
 
-#if compiler(>=6.2)
+#if compiler(>=6.4) && UnstableContainersPreview
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// A Boolean value indicating whether this array contains no elements.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var isEmpty: Bool {
@@ -31,24 +32,27 @@ extension FixedArray where Element: ~Copyable {
   /// The number of elements in this array.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public var count: Int {
     _assumeNonNegative(_count)
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// A type that represents a position in the array: an integer offset from the
   /// start.
   ///
   /// Valid indices consist of the position of every element and a "past the
   /// end" position that's not valid for use as a subscript argument.
+  @available(SwiftStdlib 6.4, *)
   public typealias Index = Int
 
   /// The position of the first element in a nonempty array. This is always zero.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var startIndex: Int {
@@ -60,6 +64,7 @@ extension FixedArray where Element: ~Copyable {
   /// count.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var endIndex: Int {
@@ -69,12 +74,14 @@ extension FixedArray where Element: ~Copyable {
   /// The range of indices that are valid for subscripting the array.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var indices: Range<Int> {
     unsafe Range(uncheckedBounds: (0, count))
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   package func _checkItemIndex(_ index: Int) {
@@ -83,6 +90,7 @@ extension FixedArray where Element: ~Copyable {
       "Index out of bounds")
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   package func _checkValidIndex(_ index: Int) {
@@ -91,6 +99,7 @@ extension FixedArray where Element: ~Copyable {
       "Index out of bounds")
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   package func _checkValidBounds(_ subrange: Range<Int>) {
@@ -100,8 +109,9 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   package func _ptr(to index: Int) -> UnsafePointer<Element> {
@@ -110,6 +120,7 @@ extension FixedArray where Element: ~Copyable {
     return UnsafePointer(p)
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   package mutating func _mutablePtr(
@@ -126,6 +137,7 @@ extension FixedArray where Element: ~Copyable {
   ///     to the `endIndex` property.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public subscript(position: Int) -> Element {
     @_transparent
@@ -142,7 +154,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Exchanges the values at the specified indices of the array.
   ///
@@ -153,7 +165,8 @@ extension FixedArray where Element: ~Copyable {
   /// - Parameter j: The index of the second valud to swap.
   ///
   /// - Complexity: O(1)
-  @inlinable
+  @available(SwiftStdlib 6.4, *)
+  @export(implementation)
   public mutating func swapAt(_ i: Int, _ j: Int) {
     _checkItemIndex(i)
     _checkItemIndex(j)
@@ -161,7 +174,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Returns the position immediately after the given index.
   ///
@@ -174,6 +187,7 @@ extension FixedArray where Element: ~Copyable {
   ///     than `endIndex`.
   /// - Returns: The index immediately following `i`.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public func index(after index: Int) -> Int {
@@ -191,6 +205,7 @@ extension FixedArray where Element: ~Copyable {
   ///     than `startIndex`.
   /// - Returns: The index immediately preceding `i`.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public func index(before index: Int) -> Int {
@@ -207,6 +222,7 @@ extension FixedArray where Element: ~Copyable {
   /// - Parameter index: A valid index of the array. `i` must be less
   ///     than `endIndex`.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public func formIndex(after index: inout Int) {
@@ -223,6 +239,7 @@ extension FixedArray where Element: ~Copyable {
   /// - Parameter index: A valid index of the array. `i` must be greater than
   ///     `startIndex`.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public func formIndex(before index: inout Int) {
@@ -246,6 +263,7 @@ extension FixedArray where Element: ~Copyable {
   ///    If `n` is negative, this is the same value as the result of `abs(n)`
   ///    calls to `index(before:)`.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public func index(_ index: Int, offsetBy n: Int) -> Int {
@@ -264,6 +282,7 @@ extension FixedArray where Element: ~Copyable {
   ///    to start, the result is zero.
   /// - Returns: The distance between `start` and `end`.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public func distance(from start: Index, to end: Index) -> Int {
@@ -297,6 +316,7 @@ extension FixedArray where Element: ~Copyable {
   ///    hitting the limit; otherwise, `n` reflects the number of steps that
   ///    couldn't be taken.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public func formIndex(
@@ -307,7 +327,8 @@ extension FixedArray where Element: ~Copyable {
     index._advance(by: &n, limitedBy: limit)
   }
 
-  @inlinable
+  @available(SwiftStdlib 6.4, *)
+  @export(implementation)
   @_lifetime(borrow self)
   public func nextSpan(
     after index: inout Int
@@ -387,6 +408,7 @@ extension FixedArray where Element: ~Copyable {
   ///     Otherwise the result is non-empty, with its first element matching the
   ///     element at the input index.
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(borrow self)
   public func nextSpan(
@@ -397,6 +419,7 @@ extension FixedArray where Element: ~Copyable {
     span._nextSpan(after: &index, maxCount: maxCount, limitedBy: limit)
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(&self)
   public mutating func nextMutableSpan(
@@ -406,6 +429,7 @@ extension FixedArray where Element: ~Copyable {
     return _mutableSpan(in: Range(uncheckedBounds: (index, count)))
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(&self)
   public mutating func nextMutableSpan(
@@ -419,12 +443,14 @@ extension FixedArray where Element: ~Copyable {
     return _mutableSpan(in: Range(uncheckedBounds: (index, end)))
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public func spanBoundary(before index: Index) -> (index: Index, distance: Int) {
     precondition(index >= 0 && index <= count, "Index out of bounds")
     return (0, index)
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public func spanBoundary(
     before index: Index,
@@ -435,6 +461,7 @@ extension FixedArray where Element: ~Copyable {
       before: index, maxDistance: maxDistance, limitedBy: limit)
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(borrow self)
   public func previousSpan(

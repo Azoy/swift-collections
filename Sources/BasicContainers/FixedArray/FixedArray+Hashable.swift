@@ -11,15 +11,15 @@
 //
 //===----------------------------------------------------------------------===//
 
-#if compiler(>=6.2)
-
 #if !COLLECTIONS_SINGLE_MODULE
 import InternalCollectionsUtilities
 #endif
 
-@available(SwiftStdlib 6.2, *)
+#if compiler(>=6.4) && UnstableContainersPreview
+
+@available(SwiftStdlib 6.4, *)
 extension FixedArray: Hashable where Element: Hashable & ~Copyable {
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public func hash(into hasher: inout Hasher) {
     hasher.combine(count)

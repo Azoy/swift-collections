@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -16,9 +16,9 @@ import InternalCollectionsUtilities
 import SpanPreview
 #endif
 
-#if compiler(>=6.2)
+#if compiler(>=6.4) && UnstableContainersPreview
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Replaces the specified range of elements by a given count of new items,
   /// using a callback to directly initialize array storage by populating
@@ -60,6 +60,7 @@ extension FixedArray where Element: ~Copyable {
   ///
   /// - Complexity: O(`self.count` + `newItemCount`) in addition to the complexity
   ///    of the callback invocations.
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace<E: Error>(
     removing subrange: Range<Int>,
@@ -77,6 +78,7 @@ extension FixedArray where Element: ~Copyable {
       initializingWith: initializer)
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal mutating func _uncheckedReplace<E: Error>(
     removing subrange: Range<Int>,
@@ -101,7 +103,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Replaces the specified range of elements by moving the elements of a
   /// fully initialized buffer into their place. On return, the buffer is left
@@ -131,6 +133,7 @@ extension FixedArray where Element: ~Copyable {
   ///     the array.
   ///
   /// - Complexity: O(`self.count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace(
     removing subrange: Range<Int>,
@@ -169,6 +172,7 @@ extension FixedArray where Element: ~Copyable {
   ///   - items: An output span whose contents are to be moved into the array.
   ///
   /// - Complexity: O(`self.count` + `items.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace(
     removing subrange: Range<Int>,
@@ -209,6 +213,7 @@ extension FixedArray where Element: ~Copyable {
   ///   - newElements: An array whose contents to move into `self`.
   ///
   /// - Complexity: O(`self.count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace(
     removing subrange: Range<Int>,
@@ -223,7 +228,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: Copyable {
   /// Replaces the specified subrange of elements by copying the elements of
   /// the given buffer pointer, which must be fully initialized.
@@ -251,6 +256,7 @@ extension FixedArray where Element: Copyable {
   ///   - newElements: The new elements to copy into the collection.
   ///
   /// - Complexity: O(`self.count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace(
     removing subrange: Range<Int>,
@@ -289,6 +295,7 @@ extension FixedArray where Element: Copyable {
   ///   - newElements: The new elements to copy into the collection.
   ///
   /// - Complexity: O(`self.count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace(
     removing subrange: Range<Int>,
@@ -326,6 +333,7 @@ extension FixedArray where Element: Copyable {
   ///   - newElements: The new elements to copy into the collection.
   ///
   /// - Complexity: O(`self.count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace(
     removing subrange: Range<Int>,
@@ -336,6 +344,7 @@ extension FixedArray where Element: Copyable {
     }
   }
 
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal mutating func _replace(
     removing subrange: Range<Int>,
@@ -389,6 +398,7 @@ extension FixedArray where Element: Copyable {
   ///   - newElements: The new elements to copy into the collection.
   ///
   /// - Complexity: O(`self.count` + `newElements.count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func replace(
     removing subrange: Range<Int>,

@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -17,16 +17,21 @@ import Builtin
 import InternalCollectionsUtilities
 #endif
 
-@available(SwiftStdlib 6.2, *)
+#if compiler(>=6.4) && UnstableContainersPreview
+
+@available(SwiftStdlib 6.4, *)
 @frozen
-public struct FixedArray<let capacity: Int, Element: ~Copyable>: ~Copyable {
+public struct FixedArray<
+  let capacity: Int,
+  Element: ~Copyable & BitwiseMovable
+>: ~Copyable {
   @usableFromInline
   internal var _count: Int
   
   @usableFromInline
   internal var _storage = _Storage()
   
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public init() {
@@ -43,17 +48,17 @@ public struct FixedArray<let capacity: Int, Element: ~Copyable>: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray: Sendable where Element: ~Copyable & Sendable {}
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   @usableFromInline
   @_rawLayout(likeArrayOf: Element, count: capacity)
   internal struct _Storage: ~Copyable {
     // This returns a buffer over the entire storage, even if 'count' elements
     // are not initialized. You should almost never call this.
-    @available(SwiftStdlib 6.2, *)
+    @available(SwiftStdlib 6.4, *)
     @export(implementation)
     @_transparent
     internal var buffer: UnsafeMutableBufferPointer<Element> {
@@ -62,26 +67,26 @@ extension FixedArray where Element: ~Copyable {
       return UnsafeMutableBufferPointer(start: pointer, count: capacity)
     }
     
-    @available(SwiftStdlib 6.2, *)
+    @available(SwiftStdlib 6.4, *)
     @export(implementation)
     @_transparent
     internal init() {}
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray._Storage: @unchecked Sendable where Element: ~Copyable & Sendable {}
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   internal var _items: UnsafeMutableBufferPointer<Element> {
     _storage.buffer.extracting(Range(uncheckedBounds: (0, count)))
   }
   
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   internal var _freeSpace: UnsafeMutableBufferPointer<Element> {
@@ -91,7 +96,7 @@ extension FixedArray where Element: ~Copyable {
   /// The maximum number of elements this inlined array can hold.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var capacity: Int {
@@ -103,7 +108,7 @@ extension FixedArray where Element: ~Copyable {
   /// exceeding its storage capacity.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var freeCapacity: Int {
@@ -116,7 +121,7 @@ extension FixedArray where Element: ~Copyable {
   /// and it cannot accommodate any additional elements.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var isFull: Bool {
@@ -124,12 +129,12 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// A span over the elements of this array, providing direct read-only access.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public var span: Span<Element> {
     @_lifetime(borrow self)
@@ -144,7 +149,7 @@ extension FixedArray where Element: ~Copyable {
   /// mutating access.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public var mutableSpan: MutableSpan<Element> {
     @_lifetime(&self)
@@ -155,7 +160,7 @@ extension FixedArray where Element: ~Copyable {
     }
   }
   
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(borrow self)
   @_transparent
@@ -163,7 +168,7 @@ extension FixedArray where Element: ~Copyable {
     span.extracting(range)
   }
 
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(&self)
   @_transparent
@@ -175,9 +180,9 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal func _contiguousSubrange(following index: inout Int) -> Range<Int> {
     precondition(index >= 0 && index <= _count, "Index out of bounds")
@@ -185,7 +190,7 @@ extension FixedArray where Element: ~Copyable {
     return unsafe Range(uncheckedBounds: (index, _count))
   }
 
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal func _contiguousSubrange(preceding index: inout Int) -> Range<Int> {
     precondition(index >= 0 && index <= _count, "Index out of bounds")
@@ -194,7 +199,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Return a borrowing span over the maximal storage chunk following the
   /// specified position in the array.
@@ -207,7 +212,7 @@ extension FixedArray where Element: ~Copyable {
   ///   `endIndex`.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(borrow self)
   public func span(after index: inout Int) -> Span<Element> {
@@ -225,7 +230,7 @@ extension FixedArray where Element: ~Copyable {
   ///   `startIndex`.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(borrow self)
   public func span(before index: inout Int) -> Span<Element> {
@@ -233,7 +238,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Return a mutable span over the maximal storage chunk following the
   /// specified position in the array.
@@ -246,7 +251,7 @@ extension FixedArray where Element: ~Copyable {
   ///   `endIndex`.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(&self)
   public mutating func mutableSpan(
@@ -266,7 +271,7 @@ extension FixedArray where Element: ~Copyable {
   ///   `startIndex`.
   ///
   /// - Complexity: O(1)
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_lifetime(&self)
   public mutating func mutableSpan(
@@ -276,7 +281,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Arbitrarily edit the storage underlying this array by invoking a
   /// user-supplied closure with a mutable `OutputSpan` view over it.
@@ -296,7 +301,7 @@ extension FixedArray where Element: ~Copyable {
   /// - Returns: This method returns the result of its function argument.
   /// - Complexity: Adds O(1) overhead to the complexity of the function
   ///    argument.
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func edit<E: Error, R: ~Copyable>(
     _ body: (inout OutputSpan<Element>) throws(E) -> R
@@ -310,9 +315,9 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
-  @available(SwiftStdlib 6.2, *)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal mutating func _closeGap(
     at index: Int,
@@ -371,3 +376,5 @@ extension FixedArray where Element: ~Copyable {
     return unsafe _storage.buffer.extracting(gapRange)
   }
 }
+
+#endif

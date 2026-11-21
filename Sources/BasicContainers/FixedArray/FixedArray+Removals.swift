@@ -2,7 +2,7 @@
 //
 // This source file is part of the Swift Collections open source project
 //
-// Copyright (c) 2024 - 2026 Apple Inc. and the Swift project authors
+// Copyright (c) 2026 Apple Inc. and the Swift project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See https://swift.org/LICENSE.txt for license information
@@ -15,7 +15,9 @@
 import InternalCollectionsUtilities
 #endif
 
-@available(SwiftStdlib 6.2, *)
+#if compiler(>=6.4) && UnstableContainersPreview
+
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Removes and returns the element at the specified position.
   ///
@@ -27,6 +29,7 @@ extension FixedArray where Element: ~Copyable {
   /// - Returns: The removed element.
   ///
   /// - Complexity: O(`count`)
+  @available(SwiftStdlib 6.4, *)
   @discardableResult
   @export(implementation)
   public mutating func remove(at index: Int) -> Element {
@@ -40,6 +43,7 @@ extension FixedArray where Element: ~Copyable {
   /// Removes all elements from the array, preserving its allocated capacity.
   ///
   /// - Complexity: O(*n*), where *n* is the original count of the array.
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func removeAll() {
     unsafe _items.deinitialize()
@@ -53,6 +57,7 @@ extension FixedArray where Element: ~Copyable {
   /// - Returns: The last element of the original array.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @discardableResult
   @export(implementation)
   public mutating func removeLast() -> Element {
@@ -73,6 +78,7 @@ extension FixedArray where Element: ~Copyable {
   ///   the count of the array.
   ///
   /// - Complexity: O(`k`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func removeLast(_ k: Int) {
     if k == 0 { return }
@@ -94,6 +100,7 @@ extension FixedArray where Element: ~Copyable {
   ///   of the range must be valid indices of the array.
   ///
   /// - Complexity: O(`count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func removeSubrange(_  bounds: Range<Int>) {
     _checkValidBounds(bounds)
@@ -109,6 +116,7 @@ extension FixedArray where Element: ~Copyable {
   ///   range must be valid indices of the array.
   ///
   /// - Complexity: O(`count`)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func removeSubrange(_  bounds: some RangeExpression<Int>) {
     // FIXME: Remove this in favor of the RangeReplaceableContainer algorithm.
@@ -116,7 +124,7 @@ extension FixedArray where Element: ~Copyable {
   }
 }
 
-@available(SwiftStdlib 6.2, *)
+@available(SwiftStdlib 6.4, *)
 extension FixedArray where Element: ~Copyable {
   /// Removes and returns the last element of the array, if there is one.
   ///
@@ -124,6 +132,7 @@ extension FixedArray where Element: ~Copyable {
   ///     otherwise, `nil`.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public mutating func popLast() -> Element? {
     // FIXME: Remove this in favor of the RangeReplaceableContainer algorithm.
@@ -131,3 +140,5 @@ extension FixedArray where Element: ~Copyable {
     return removeLast()
   }
 }
+
+#endif
