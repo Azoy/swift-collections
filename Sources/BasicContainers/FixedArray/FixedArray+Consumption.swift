@@ -37,7 +37,7 @@ extension FixedArray where Element: ~Copyable {
 extension FixedArray where Element: ~Copyable {
   @available(SwiftStdlib 6.4, *)
   @export(implementation)
-  internal consuming func _spill(adding c: Int) -> UniqueArray<Element> {
+  internal consuming func _spill(adding c: Int = 1) -> UniqueArray<Element> {
     var ua = UniqueArray<Element>(minimumCapacity: capacity + c)
 
     ua.edit {

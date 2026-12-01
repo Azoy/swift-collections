@@ -65,6 +65,7 @@ extension SmallArray where Element: ~Copyable {
 @available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: Copyable {
   @available(SwiftStdlib 6.4, *)
+  @export(implementation)
   public init(repeating repeatedValue: Element, count c: Int = capacity) {
     guard c <= capacity else {
       self = .large(.init(repeating: repeatedValue, count: c))

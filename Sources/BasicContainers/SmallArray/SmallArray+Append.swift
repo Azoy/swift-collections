@@ -41,9 +41,8 @@ extension SmallArray where Element: ~Copyable {
         return
       }
       
-      var u = s._spill(adding: 1)
-      u.append(newItem)
-      self = .large(u)
+      var l = s._spill()
+      fallthrough
       
     case .large(var l):
       l.append(newItem)
@@ -82,35 +81,30 @@ extension SmallArray where Element: ~Copyable {
   ) throws(E) {
     switch consume self {
     case .small(var s):
-      guard s.freeCapacity < newItemCount else {
-        do {
-          try s.append(addingCount: newItemCount, initializingWith: initializer)
+      if s.freeCapacity >= newItemCount {
+        self = .small(.init())
+        
+        defer {
           self = .small(s)
-        } catch {
-          self = .small(s)
-          throw error
+          s = .init()
         }
+
+        try s.append(addingCount: newItemCount, initializingWith: initializer)
         return
       }
 
-      var u = s._spill(adding: newItemCount)
-
-      do {
-        try u.append(addingCount: newItemCount, initializingWith: initializer)
-        self = .large(u)
-      } catch {
-        self = .large(u)
-        throw error
-      }
+      var l = s._spill(adding: newItemCount)
+      fallthrough
 
     case .large(var l):
-      do {
-        try l.append(addingCount: newItemCount, initializingWith: initializer)
+      self = .large(.init())
+
+      defer {
         self = .large(l)
-      } catch {
-        self = .large(l)
-        throw error
+        l = .init()
       }
+
+      try l.append(addingCount: newItemCount, initializingWith: initializer)
     }
   }
 }
@@ -136,15 +130,14 @@ extension SmallArray where Element: ~Copyable {
   ) {
     switch consume self {
     case .small(var s):
-      guard s.freeCapacity < items.count else {
-        s.append(moving: items)
+      if s.freeCapacity >= items.count {
+        s._appendUnchecked(moving: items)
         self = .small(s)
         return
       }
 
-      var u = s._spill(adding: items.count)
-      u.append(moving: items)
-      self = .large(u)
+      var l = s._spill(adding: items.count)
+      fallthrough
 
     case .large(var l):
       l.append(moving: items)
@@ -196,15 +189,14 @@ extension SmallArray where Element: Copyable {
   ) {
     switch consume self {
     case .small(var s):
-      guard s.freeCapacity < newElements.count else {
-        s.append(copying: newElements)
+      if s.freeCapacity >= newElements.count {
+        s._appendUnchecked(copying: newElements)
         self = .small(s)
         return
       }
 
-      var u = s._spill(adding: newElements.count)
-      u.append(copying: newElements)
-      self = .large(u)
+      var l = s._spill(adding: newElements.count)
+      fallthrough
 
     case .large(var l):
       l.append(copying: newElements)
@@ -268,8 +260,15 @@ extension SmallArray where Element: Copyable {
   @export(implementation)
   public mutating func append(copying newElements: some Sequence<Element>) {
     switch consume self {
-    case .small(var s):
-      guard s.freeCapacity < newE
+    case .small(let s):
+      // Unconditionally spill. We don't know many elements are in the sequence
+      // and individually pushing items to the small case only to get halfway
+      // and realize we need to spill anyways feels bad.
+      //
+      // FIXME: We could utilize `underestimatedCount` or
+      // `withContiguousStorageIfAvailable`.
+      var l = s._spill()
+      fallthrough
 
     case .large(var l):
       l.append(copying: newElements)

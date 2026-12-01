@@ -32,6 +32,7 @@ extension SmallArray: Sendable where Element: Sendable {}
 
 @available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal func _borrow<R: ~Copyable, E: Error>(
     small: (borrowing FixedArray<capacity, Element>) throws(E) -> R,
@@ -46,6 +47,7 @@ extension SmallArray where Element: ~Copyable {
   }
   
   // Note: You cannot perform any resizing operations in the small case.
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal mutating func _mutate<R: ~Copyable, E: Error>(
     small: (inout FixedArray<capacity, Element>) throws(E) -> R,
@@ -53,29 +55,32 @@ extension SmallArray where Element: ~Copyable {
   ) throws(E) -> R {
     switch consume self {
     case .small(var s):
-      do {
-        let r = try small(&s)
+      self = .small(.init())
+
+      defer {
         self = .small(s)
-        return r
-      } catch {
-        self = .small(s)
-        throw error
+        s = .init()
       }
+      
+      let r = try small(&s)
+      return r
     case .large(var l):
-      do {
-        let r = try large(&l)
+      self = .large(.init())
+
+      defer {
         self = .large(l)
-        return r
-      } catch {
-        self = .large(l)
-        throw error
+        l = .init()
       }
+
+      let r = try large(&l)
+      return r
     }
   }
 }
 
 @available(SwiftStdlib 6.4, *)
 extension SmallArray where Element: ~Copyable {
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal var _items: UnsafeMutableBufferPointer<Element> {
     _borrow(
@@ -83,7 +88,8 @@ extension SmallArray where Element: ~Copyable {
       large: { $0._storage._items }
     )
   }
-  
+
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal var _freeSpace: UnsafeMutableBufferPointer<Element> {
     _borrow(
@@ -91,7 +97,8 @@ extension SmallArray where Element: ~Copyable {
       large: { $0._storage._freeSpace }
     )
   }
-  
+
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   internal var _smallIsFull: Bool {
     _borrow(
@@ -106,6 +113,7 @@ extension SmallArray where Element: ~Copyable {
   /// The maximum number of elements this rigid array can hold.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var capacity: Int {
@@ -121,6 +129,7 @@ extension SmallArray where Element: ~Copyable {
   /// exceeding its storage capacity.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var freeCapacity: Int {
@@ -138,6 +147,7 @@ extension SmallArray where Element: ~Copyable {
   /// and it cannot accommodate any additional elements.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   @_transparent
   public var isFull: Bool {
@@ -150,6 +160,7 @@ extension SmallArray where Element: ~Copyable {
   /// A span over the elements of this array, providing direct read-only access.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public var span: Span<Element> {
     @_lifetime(borrow self)
@@ -164,6 +175,7 @@ extension SmallArray where Element: ~Copyable {
   /// mutating access.
   ///
   /// - Complexity: O(1)
+  @available(SwiftStdlib 6.4, *)
   @export(implementation)
   public var mutableSpan: MutableSpan<Element> {
     @_lifetime(&self)
@@ -174,13 +186,15 @@ extension SmallArray where Element: ~Copyable {
     }
   }
 
-  @inlinable
+  @available(SwiftStdlib 6.4, *)
+  @export(implementation)
   @_lifetime(borrow self)
   internal func _span(in range: Range<Int>) -> Span<Element> {
     span.extracting(range)
   }
 
-  @inlinable
+  @available(SwiftStdlib 6.4, *)
+  @export(implementation)
   @_lifetime(&self)
   internal mutating func _mutableSpan(
     in range: Range<Int>
@@ -217,23 +231,25 @@ extension SmallArray where Element: ~Copyable {
   ) throws(E) -> R {
     switch consume self {
     case .small(var s):
-      do {
-        let r = try s.edit(body)
+      self = .small(.init())
+
+      defer {
         self = .small(s)
-        return r
-      } catch {
-        self = .small(s)
-        throw error
+        s = .init()
       }
+
+      let r = try s.edit(body)
+      return r
     case .large(var l):
-      do {
-        let r = try l.edit(body)
+      self = .large(.init())
+
+      defer {
         self = .large(l)
-        return r
-      } catch {
-        self = .large(l)
-        throw error
+        l = .init()
       }
+
+      let r = try l.edit(body)
+      return r
     }
   }
 }

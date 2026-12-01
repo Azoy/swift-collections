@@ -104,7 +104,7 @@ extension FixedArray where Element: ~Copyable {
   ) throws(E) {
     _checkValidIndex(index)
     precondition(newItemCount >= 0, "Cannot add a negative number of items")
-    precondition(newItemCount <= freeCapacity, "RigidArray capacity overflow")
+    precondition(newItemCount <= freeCapacity, "FixedArray capacity overflow")
     let target = unsafe _openGap(at: index, count: newItemCount)
     _count &+= newItemCount
     var span = OutputSpan(buffer: target, initializedCount: 0)
